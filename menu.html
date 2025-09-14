@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - My Restaurant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md p-4 flex justify-between items-center fixed w-full z-50">
+    <div class="text-2xl font-bold text-red-600">My Restaurant</div>
+    <div class="space-x-4">
+      <a href="index.html" class="hover:text-red-500 font-semibold">Home</a>
+      <a href="menu.html" class="hover:text-red-500 font-semibold">Menu</a>
+      <a href="contact.html" class="hover:text-red-500 font-semibold">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Menu Section -->
+  <section class="py-28 text-center" data-aos="fade-up">
+    <h2 class="text-4xl font-bold mb-10">Our Menu</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <div class="bg-white p-6 rounded shadow hover:shadow-xl transition transform hover:-translate-y-1 duration-300">
+        <img src="images/grilled-chicken.jpg" class="w-full h-48 object-cover rounded mb-4"/>
+        <h3 class="text-2xl font-bold mb-2">Grilled Chicken</h3>
+        <p class="text-gray-600 mb-4"><i class="fas fa-utensils text-red-500 mr-2"></i>Tender grilled chicken served with vegetables.</p>
+        <span class="font-bold text-red-500">$12.99</span>
+      </div>
+
+      <div class="bg-white p-6 rounded shadow hover:shadow-xl transition transform hover:-translate-y-1 duration-300">
+        <img src="images/pasta.jpg" class="w-full h-48 object-cover rounded mb-4"/>
+        <h3 class="text-2xl font-bold mb-2">Pasta Alfredo</h3>
+        <p class="text-gray-600 mb-4"><i class="fas fa-utensils text-red-500 mr-2"></i>Creamy alfredo pasta with parmesan cheese.</p>
+        <span class="font-bold text-red-500">$10.99</span>
+      </div>
+
+      <div class="bg-white p-6 rounded shadow hover:shadow-xl transition transform hover:-translate-y-1 duration-300">
+        <img src="images/salad.jpg" class="w-full h-48 object-cover rounded mb-4"/>
+        <h3 class="text-2xl font-bold mb-2">Fresh Salad</h3>
+        <p class="text-gray-600 mb-4"><i class="fas fa-utensils text-red-500 mr-2"></i>A healthy mix of fresh vegetables.</p>
+        <span class="font-bold text-red-500">$6.99</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Carousel -->
+  <section class="py-20 bg-gray-100" data-aos="fade-up">
+    <h2 class="text-4xl font-bold text-center mb-10">Our Dishes Gallery</h2>
+    <div class="swiper mySwiper max-w-5xl mx-auto">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="images/grilled-chicken.jpg" class="rounded-lg shadow-lg" /></div>
+        <div class="swiper-slide"><img src="images/pasta.jpg" class="rounded-lg shadow-lg" /></div>
+        <div class="swiper-slide"><img src="images/salad.jpg" class="rounded-lg shadow-lg" /></div>
+        <div class="swiper-slide"><img src="images/dessert.jpg" class="rounded-lg shadow-lg" /></div>
+      </div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+
+  <footer class="bg-white p-6 text-center shadow-inner mt-10">
+    &copy; 2025 My Restaurant. All rights reserved.
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    const swiper = new Swiper(".mySwiper", {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      loop: true,
+      pagination: { el: ".swiper-pagination", clickable: true },
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+      autoplay: { delay: 3000 },
+    });
+  </script>
+</body>
+</html>

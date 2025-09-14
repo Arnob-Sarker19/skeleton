@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - My Restaurant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md p-4 flex justify-between items-center fixed w-full z-50">
+    <div class="text-2xl font-bold text-red-600">My Restaurant</div>
+    <div class="space-x-4">
+      <a href="index.html" class="hover:text-red-500 font-semibold">Home</a>
+      <a href="menu.html" class="hover:text-red-500 font-semibold">Menu</a>
+      <a href="contact.html" class="hover:text-red-500 font-semibold">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Reservation Form -->
+  <section class="py-28 text-center" data-aos="fade-up">
+    <h2 class="text-4xl font-bold mb-10">Contact & Reservation</h2>
+    <form id="reservationForm" class="max-w-lg mx-auto bg-white p-8 rounded shadow space-y-4">
+      <input type="text" placeholder="Your Name" class="w-full p-3 border rounded" required>
+      <input type="email" placeholder="Your Email" class="w-full p-3 border rounded" required>
+      <input type="text" placeholder="Phone Number" class="w-full p-3 border rounded" required>
+      <input type="date" class="w-full p-3 border rounded" required>
+      <textarea placeholder="Special Requests" class="w-full p-3 border rounded"></textarea>
+      <button type="submit" class="bg-red-500 text-white px-6 py-3 rounded hover:bg-red-600 transition">Reserve Now</button>
+    </form>
+  </section>
+
+  <footer class="bg-white p-6 text-center shadow-inner mt-10">
+    &copy; 2025 My Restaurant. All rights reserved.
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script>
+    // Firebase config (replace with your own)
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    const form = document.getElementById('reservationForm');
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const reservation = {
+        name: form[0].value,
+        email: form[1].value,
+        phone: form[2].value,
+        date: form[3].value,
+        message: form[4].value,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      try {
+        await db.collection('reservations').add(reservation);
+        alert('Reservation submitted successfully!');
+        form.reset();
+      } catch (error) {
+        alert('Error submitting reservation: ' + error.message);
+      }
+    });
+  </script>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+</body>
+</html>

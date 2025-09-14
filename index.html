@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Restaurant</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <!-- AOS Animations -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navbar -->
+  <nav class="bg-white  shadow-md p-4 flex justify-between items-center fixed w-full z-50">
+    <div class="text-2xl font-bold text-red-600">My Restaurant</div>
+    <div class="space-x-4">
+      <a href="index.html" class="hover:text-red-500 font-semibold">Home</a>
+      <a href="menu.html" class="hover:text-red-500 font-semibold">Menu</a>
+      <a href="contact.html" class="hover:text-red-500 font-semibold">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="text-center py-36 bg-red-100 mt-0" data-aos="fade-in">
+    <h1 class="text-5xl font-bold mb-4">Welcome to My Restaurant</h1>
+    <p class="text-xl mb-6">Delicious meals delivered fresh to you</p>
+    <a href="menu.html" class="bg-red-500 text-white px-6 py-3 rounded hover:bg-red-600 transition">View Menu</a>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-20 text-center max-w-4xl mx-auto" data-aos="fade-up">
+    <h2 class="text-4xl font-bold mb-4">About Us</h2>
+    <p class="text-gray-700">At My Restaurant, we serve the finest dishes made from fresh ingredients. Enjoy a cozy atmosphere and excellent service. <i class="fas fa-utensils text-red-500 ml-2"></i></p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white p-6 text-center shadow-inner mt-10">
+    &copy; 2025 My Restaurant. All rights reserved.
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+</body>
+</html>
